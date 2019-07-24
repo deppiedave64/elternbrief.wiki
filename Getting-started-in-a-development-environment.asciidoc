@@ -19,13 +19,13 @@ Theoretically, you could simply install all necessary files into your machine's 
 However, as that tends to get cramped with packages required by all kinds of software on your computer, it is preferred to create a https://docs.python.org/3/library/venv.html[Python virtual environment] for development purposes.
 This way you can easily keep an eye on which versions of which packages are available to your project.
 
-To get started, *inside the `elternbrief`-directory* you just cloned simply run:
+To get started, *inside the `elternbrief`-directory* you just cloned simply run
 ----
 python3 -m venv venv
 ----
 This will create a venv inside a new directory called `venv`.
 To activate make use of this new venv instead of your default python installation, you have to activate it using a script provided under `venv/bin`.
-For example, if you are using Bash on Linux or OS X, run:
+For example, if you are using Bash on Linux or OS X, run
 ----
 source venv/bin/activate
 ----
@@ -34,3 +34,10 @@ To deactivate once you are done, simply run
 deactivate
 ----
 For other shells and operating systems, take a look at the https://docs.python.org/3/library/venv.html[documentation].
+
+=== Installing all required python packages
+Once you have activated your newly created venv, run
+----
+pip3 install -r requirements.txt
+----
+This will install all necessary python packages including django itself into your venv.
