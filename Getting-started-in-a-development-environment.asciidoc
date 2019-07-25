@@ -41,3 +41,9 @@ Once you have activated your newly created venv, run
 pip3 install -r requirements.txt
 ----
 This will install all necessary python packages including django itself into your venv.
+
+=== Setting up the database
+Django supports many different database backends. To get an overview, take a look at https://docs.djangoproject.com/en/2.2/topics/install/[How to install Django].
+
+Elternbrief is preconfigured to be used with a MySQL database.
+In case you want to use MySQL just add a file called `my.cnf` inside `elternbrief/elternbrief` (next to the `manage.py` file).
