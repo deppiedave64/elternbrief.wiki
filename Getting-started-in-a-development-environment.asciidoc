@@ -1,3 +1,9 @@
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning::tip-caption: :bulb:
+
 This guide explains how to setup Elternbrief in a development environment.
 
 === Prerequisites
@@ -45,5 +51,25 @@ This will install all necessary python packages including django itself into you
 === Setting up the database
 Django supports many different database backends. To get an overview, take a look at https://docs.djangoproject.com/en/2.2/topics/install/[How to install Django].
 
+==== MySQL
 Elternbrief is preconfigured to be used with a MySQL database.
 In case you want to use MySQL just add a file called `my.cnf` inside `elternbrief/elternbrief` (next to the `manage.py` file).
+For example, if your database is called `elternbrief_db` and there is user `elternbrief_user` that has access to the database, your my.cnf could look like this:
+----
+[client]
+database = elternbrief_db
+user = elternbrief_user
+password = <password for elternbrief_user>
+port = 3306
+default-character-set = utf8
+----
+
+[IMPORTANT]
+====
+For some reason, adding the host of the database to the my.cnf file does not seem to work.
+Please make sure to change the `HOST` entry in the `DATABASE` section of `settings.py` file.
+For example, if your MySQL server is running on the same machine, change this line to
+[source,python]
+----
+'HOST': 'localhost',
+----
