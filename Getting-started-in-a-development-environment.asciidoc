@@ -49,7 +49,7 @@ pip3 install -r requirements.txt
 This will install all necessary python packages including django itself into your venv.
 
 === Setting up the database
-Django supports many different database backends. To get an overview, take a look at https://docs.djangoproject.com/en/2.2/topics/install/[How to install Django].
+Django supports many different database backends. To get an overview, take a look at https://docs.djangoproject.com/en/2.2/topics/install/[How to install Django] as well as the https://docs.djangoproject.com/en/2.2/ref/settings/#databases[Django Settings documentation].
 
 ==== MySQL
 Elternbrief is preconfigured to be used with a MySQL database.
@@ -73,3 +73,18 @@ For example, if your MySQL server is running on the same machine, change this li
 ----
 'HOST': 'localhost',
 ----
+====
+
+==== SQLite
+Probably the easiest way to quickly set up a database for testing purposes is using SQLite.
+To do so, change the `DATABASES` section in `settings.py` to look like this:
+[source, python]
+----
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': os.path.join(BASE_DIR, 'db.sqlite3')
+    }
+}
+----
+This will create the database in a new file called `db.sqlite3`.
