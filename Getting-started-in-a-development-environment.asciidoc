@@ -88,3 +88,29 @@ DATABASES = {
 }
 ----
 This will create the database in a new file called `db.sqlite3`.
+
+=== Running migrations
+Once your database is set up, run these commands:
+----
+python3 manage.py makemigrations
+python3 manage.py migrate
+----
+They will populate your database with all required tables.
+
+=== Firing it up
+Now everything should be ready to fire up your Elternbrief instance.
+Run
+----
+python3 manage.py runserver
+----
+to start Django's development webserver, and open `localhost:8080` in a browser to take a look at the project in action!
+
+To use Elternbrief, you need to log in as a registered user.
+It is advised to first create a admin user by running
+----
+python3 manage.py createsuperuser
+----
+then log into the administration interface at `localhost:8080/admin` and create other users from there.
+
+Congratulations, you made it!
+If you want to learn more about Elternbrief, please refer to the documentation, and feel free to play around with the code to see how it works.
