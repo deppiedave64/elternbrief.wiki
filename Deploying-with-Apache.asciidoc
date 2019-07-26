@@ -109,7 +109,8 @@ WSGIProcessGroup example.com
         DocumentRoot /var/www/elternbrief
 
         Alias /robots.txt /var/www/elternbrief/static/robots.txt
-        Alias /favicon.ico /var/www/elternbrief/static/favicon.ico
+        Alias /favicon-16x16.png /var/www/elternbrief/static/favicon-16x16.png
+        Alias /favicon-32x32.png /var/www/elternbrief/static/favicon-32x32.png
 
         Alias /static/ /var/www/elternbrief/static/
         Alias /upload-files/ /var/www/elternbrief/upload-files/
@@ -123,9 +124,7 @@ WSGIProcessGroup example.com
         </Directory>
         
         WSGIScriptAlias / /var/www/elternbrief/elternbrief/wsgi.py
-        # Only uncomment if you use elternbrief with a venv:
-        # WSGIPythonHome /path/to/venv
-
+        
         <Directory /var/www/elternbrief/elternbrief>
                 <Files wsgi.py>
                         Require all granted
@@ -133,4 +132,28 @@ WSGIProcessGroup example.com
         </Directory>
 
 </VirtualHost>
+----
+
+This config takes care of serving dynamically generated web pages via mod_wsgi as well as serving static files.
+Replace example.com with a domain that points to your machine.
+If necessary, also replace `/var/www/elternbrief` with the path to your installation.
+
+Don't forget to add your domain to the `ALLOWED_HOSTS` list in settings.py.
+
+Once you have made all necessary changes, enable your new config and reload your apache2 process:
+----
+a2ensite elternbrief
+systemctl reload apache2
+----
+
+=== Firing it up
+That's it!
+You should be ready to go now.
+Point a browser to your domain, and you should now see the Elternbrief home page.
+
+=== Next steps
+You should now have a fully working install of Elternbrief.
+Recommended next steps would be to secure it with SSL (e.g. using Let's Encrypt) and to add a superuser via Django, so that you can create other users via the admin interface:
+----
+python3 manage.py createsuperuser
 ----
