@@ -1,0 +1,76 @@
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning::tip-caption: :bulb:
+
+This guide will explain how to set up Elternbrief with a dedicated Apache2 web server in a development or production environment.
+It has been tested with Ubuntu 18.04 but should also work on other distributions in a similar manner.
+
+=== Prerequisites
+First, if you haven't already done so, install a current version of https://python.org[Python 3].
+Running
+----
+python3 --version
+----
+should return `Python 3.5` or higher.
+
+=== Getting the project files
+Start by cloning the Elternbrief repository to your machine:
+----
+git clone https://github.com/deppiedave64/elternbrief.git
+----
+
+=== Installing required python packages
+To install all required python packages, simply run
+----
+pip3 install -r requirements.txt
+----
+
+[IMPORTANT]
+====
+The `mysqlclient` python package has some prerequisites. Please refer to https://pypi.org/project/mysqlclient/[project page on python's package index] to learn how to install them.
+====
+
+[TIP]
+====
+You can use a Python venv to isolate the packages used by Elternbrief in a contained environment. See https://github.com/deppiedave64/elternbrief/wiki/Getting-started-in-a-development-environment#setting-up-a-venv[Getting started in a development environment] for more information.
+====
+
+=== Setting up the database
+Django supports many different database backends. To get an overview, take a look at https://docs.djangoproject.com/en/2.2/topics/install/[How to install Django] as well as the https://docs.djangoproject.com/en/2.2/ref/settings/#databases[Django Settings documentation].
+
+In a production environment, it is recommended to use a dedicated database server like MySQL or PostgreSQL.
+
+Elternbrief is preconfigured for MySQL.
+If you want to use MySQL, simply create a `my.cnf` file with your connection properties.
+It should look something like this:
+
+----
+[client]
+database = <name of elternbrief database>
+user = <username of elternbrief database user>
+password = <password for elternbrief database user>
+port = 3306
+default-character-set = utf8
+----
+
+[IMPORTANT]
+====
+For some reason, adding the host of the database to the my.cnf file does not seem to work.
+Please make sure to change the `HOST` entry in the `DATABASE` section of `settings.py` file.
+For example, if your MySQL server is running on the same machine, change this line to
+[source,python]
+----
+'HOST': 'localhost',
+----
+====
+
+=== Setting up the web server
+This guide will follow https://docs.djangoproject.com/en/2.2/howto/deployment/wsgi/modwsgi/[Django's documentation on how to use Django with Apache and mod_wsgi].
+The essential steps will be outlined here, but if you need more information, please have a look at that.
+
+==== Installing mod_wsgi
+For now we assume that you have apache2 installed on your machine.
+Please follow https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html[this guide] to install mod_wsgi.
+
