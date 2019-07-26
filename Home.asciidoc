@@ -1,3 +1,5 @@
 Welcome to the elternbrief wiki!
 
 Here different Information will be added on how to use Elternbrief.
+
+To get started, take a look at https://github.com/deppiedave64/elternbrief/wiki/Getting-started-in-a-development-environment[Getting started in a development environment] or https://github.com/deppiedave64/elternbrief/wiki/Deploying-with-Apache[Deploying with Apache].
