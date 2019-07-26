@@ -43,7 +43,7 @@ Django supports many different database backends. To get an overview, take a loo
 In a production environment, it is recommended to use a dedicated database server like MySQL or PostgreSQL.
 
 Elternbrief is preconfigured for MySQL.
-If you want to use MySQL, simply create a `my.cnf` file with your connection properties.
+If you want to use MySQL, and you have created an empty database as well as a user with sufficient privileges to access that database, simply create a `my.cnf` file with your connection properties.
 It should look something like this:
 
 ----
@@ -74,3 +74,63 @@ The essential steps will be outlined here, but if you need more information, ple
 For now we assume that you have apache2 installed on your machine.
 Please follow https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html[this guide] to install mod_wsgi.
 
+==== Moving Elternbrief to your webroot
+You only need the first inner `elternbrief` directory containing `manage.py` etc.
+Move it to your web server's web root, e.g. `/var/www`.
+Also make sure the whole directory is owned by your web server's user, e.g. on Ubuntu:
+----
+chown -R www-data:www-data /var/www/elternbrief
+----
+
+==== Collecting static files
+Run the following command to collect all static files in one directory to be served by the web server:
+----
+python3 manage.py collectstatic
+----
+
+[IMPORTANT]
+====
+This command must be re-run each time new static files are added.
+To be on the safe side, re-run this command each time you update Elternbrief.
+====
+
+==== Basic Apache configuration
+It's time to add a basic Apache configuration under `/etc/apache2/sites-available/elternbrief.conf`.
+It should look like this:
+
+----
+WSGIDaemonProcess example.com python-path=/var/www/elternbrief
+# Use this line instead and change the path if you want to use a venv:
+# WSGIDaemonProcess elternbrief.ddns.net python-home=/path/to/venv python-path=/var/www/elternbrief
+WSGIProcessGroup example.com
+
+<VirtualHost *:80>
+        ServerName example.com
+        DocumentRoot /var/www/elternbrief
+
+        Alias /robots.txt /var/www/elternbrief/static/robots.txt
+        Alias /favicon.ico /var/www/elternbrief/static/favicon.ico
+
+        Alias /static/ /var/www/elternbrief/static/
+        Alias /upload-files/ /var/www/elternbrief/upload-files/
+
+        <Directory /var/www/elternbrief/static>
+                Require all granted
+        </Directory>
+
+        <Directory /var/www/elternbrief/upload-files>
+                Require all granted
+        </Directory>
+        
+        WSGIScriptAlias / /var/www/elternbrief/elternbrief/wsgi.py
+        # Only uncomment if you use elternbrief with a venv:
+        # WSGIPythonHome /path/to/venv
+
+        <Directory /var/www/elternbrief/elternbrief>
+                <Files wsgi.py>
+                        Require all granted
+                </Files>
+        </Directory>
+
+</VirtualHost>
+----
