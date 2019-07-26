@@ -48,6 +48,11 @@ pip3 install -r requirements.txt
 ----
 This will install all necessary python packages including django itself into your venv.
 
+[IMPORTANT]
+====
+The `mysqlclient` python package has some prerequisites. Please refer to https://pypi.org/project/mysqlclient/[project page on python's package index] to learn how to install them.
+====
+
 === Setting up the database
 Django supports many different database backends. To get an overview, take a look at https://docs.djangoproject.com/en/2.2/topics/install/[How to install Django] as well as the https://docs.djangoproject.com/en/2.2/ref/settings/#databases[Django Settings documentation].
 
