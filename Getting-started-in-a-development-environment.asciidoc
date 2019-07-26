@@ -57,9 +57,9 @@ In case you want to use MySQL just add a file called `my.cnf` inside `elternbrie
 For example, if your database is called `elternbrief_db` and there is user `elternbrief_user` that has access to the database, your my.cnf could look like this:
 ----
 [client]
-database = elternbrief_db
-user = elternbrief_user
-password = <password for elternbrief_user>
+database = <name of elternbrief database>
+user = <username of elternbrief database user>
+password = <password for elternbrief database user>
 port = 3306
 default-character-set = utf8
 ----
