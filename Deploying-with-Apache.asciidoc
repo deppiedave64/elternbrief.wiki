@@ -43,7 +43,7 @@ Django supports many different database backends. To get an overview, take a loo
 In a production environment, it is recommended to use a dedicated database server like MySQL or PostgreSQL.
 
 Elternbrief is preconfigured for MySQL.
-If you want to use MySQL, and you have created an empty database as well as a user with sufficient privileges to access that database, simply create a `my.cnf` file with your connection properties.
+If you want to use MySQL, and you have created an empty database as well as a user with sufficient privileges to access that database, simply create a `my.cnf` file with your connection properties in the same directory your `manage.py` resides in.
 It should look something like this:
 
 ----
