@@ -58,7 +58,7 @@ Django supports many different database backends. To get an overview, take a loo
 
 ==== MySQL
 Elternbrief is preconfigured to be used with a MySQL database.
-In case you want to use MySQL just add a file called `my.cnf` inside `elternbrief/elternbrief` (next to the `manage.py` file).
+In case you want to use MySQL just add a file called `my.cnf` inside the project folder.
 For example, if your database is called `elternbrief_db` and there is user `elternbrief_user` that has access to the database, your my.cnf could look like this:
 ----
 [client]
