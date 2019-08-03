@@ -15,6 +15,8 @@ python3 --version
 ----
 should return `Python 3.5` or higher.
 
+Make sure that you have Apache2 installed and you have a working STMP server for sending out mails to users.
+
 === Getting the project files
 Start by cloning the Elternbrief repository to your web server's web root, e.g. on Ubuntu:
 ----
@@ -139,13 +141,34 @@ This config takes care of serving dynamically generated web pages via mod_wsgi a
 Replace example.com with a domain that points to your machine.
 If necessary, also replace `/var/www/elternbrief` with the path to your installation.
 
-Don't forget to add your domain to the `ALLOWED_HOSTS` list in settings.py.
-
 Once you have made all necessary changes, enable your new config and reload your apache2 process:
 ----
 a2ensite elternbrief
 systemctl reload apache2
 ----
+
+=== Django settings
+Before you can run Elternbrief, you have to change a few important values in the settings.py file.
+The most important ones will be outlined here.
+For more information, please take a look at Django's https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/[Deployment checklist].
+
+First you have to change the `SECRET_KEY` setting, which is responsible e.g. for cryptographic signing.
+This should always be a unique, large random value.
+You can let Django generate a new key for you by running
+----
+python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
+----
+
+Next, add the domain you want to use for Elternbrief to the `ALLOWED_HOSTS` list.
+
+Change the E-Mail settings at the bottom of the file according to your SMTP server's configuration
+
+Lastly, make sure that `DEBUG` is set to `False` before you go into production.
+
+[TIP]
+====
+Don't forget to restart your web server after you changed your settings.py file.
+====
 
 === Firing it up
 That's it!
