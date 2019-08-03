@@ -161,7 +161,14 @@ python -c 'from django.core.management.utils import get_random_secret_key; print
 
 Next, add the domain you want to use for Elternbrief to the `ALLOWED_HOSTS` list.
 
-Change the E-Mail settings at the bottom of the file according to your SMTP server's configuration
+Change the E-Mail settings at the bottom of the file according to your SMTP server's configuration.
+
+If you plan on serving Elternbrief via https (which you should), uncomment these two settings:
+[source,python]
+----
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
+----
 
 Lastly, make sure that `DEBUG` is set to `False` before you go into production.
 
