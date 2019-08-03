@@ -16,8 +16,9 @@ python3 --version
 should return `Python 3.5` or higher.
 
 === Getting the project files
-Start by cloning the Elternbrief repository to your machine:
+Start by cloning the Elternbrief repository to your web server's web root, e.g. on Ubuntu:
 ----
+cd /var/www
 git clone https://github.com/deppiedave64/elternbrief.git
 ----
 
@@ -43,7 +44,7 @@ Django supports many different database backends. To get an overview, take a loo
 In a production environment, it is recommended to use a dedicated database server like MySQL or PostgreSQL.
 
 Elternbrief is preconfigured for MySQL.
-If you want to use MySQL, and you have created an empty database as well as a user with sufficient privileges to access that database, simply create a `my.cnf` file with your connection properties in the same directory your `manage.py` resides in.
+If you want to use MySQL, and you have created an empty database as well as a user with sufficient privileges to access that database, simply create a `my.cnf` file with your connection properties inside the project folder.
 It should look something like this:
 
 ----
@@ -57,7 +58,7 @@ default-character-set = utf8
 
 [IMPORTANT]
 ====
-For some reason, adding the host of the database to the my.cnf file does not seem to work.
+For some reason, adding the host of the database to the `my.cnf` file does not seem to work.
 Please make sure to change the `HOST` entry in the `DATABASE` section of `settings.py` file.
 For example, if your MySQL server is running on the same machine, change this line to
 [source,python]
@@ -81,14 +82,6 @@ The essential steps will be outlined here, but if you need more information, ple
 ==== Installing mod_wsgi
 For now we assume that you have apache2 installed on your machine.
 Please follow https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html[this guide] to install mod_wsgi.
-
-==== Moving Elternbrief to your webroot
-You only need the first inner `elternbrief` directory containing `manage.py` etc.
-Move it to your web server's web root, e.g. `/var/www`.
-Also make sure the whole directory is owned by your web server's user, e.g. on Ubuntu:
-----
-chown -R www-data:www-data /var/www/elternbrief
-----
 
 ==== Collecting static files
 Run the following command to collect all static files in one directory to be served by the web server:
