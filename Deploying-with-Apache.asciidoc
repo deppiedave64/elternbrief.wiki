@@ -73,6 +73,7 @@ For example, if your MySQL server is running on the same machine, change this li
 Once your database is set up, run these commands:
 ----
 python3 manage.py makemigrations
+python3 manage.py makemigrations letters
 python3 manage.py migrate
 ----
 They will populate your database with all required tables.
