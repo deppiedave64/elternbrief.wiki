@@ -98,6 +98,7 @@ This will create the database in a new file called `db.sqlite3`.
 Once your database is set up, run these commands:
 ----
 python3 manage.py makemigrations
+python3 manage.py makemigrations letters
 python3 manage.py migrate
 ----
 They will populate your database with all required tables.
