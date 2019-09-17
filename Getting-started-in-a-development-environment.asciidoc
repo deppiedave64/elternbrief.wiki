@@ -62,9 +62,9 @@ In case you want to use MySQL just add a file called `my.cnf` inside the project
 For example, if your database is called `elternbrief_db` and there is user `elternbrief_user` that has access to the database, your my.cnf could look like this:
 ----
 [client]
-database = <name of elternbrief database>
-user = <username of elternbrief database user>
-password = <password for elternbrief database user>
+database = elternbrief_db
+user = elternbrief_user
+password = <password for elternbrief_user>
 port = 3306
 default-character-set = utf8
 ----
@@ -94,6 +94,19 @@ DATABASES = {
 ----
 This will create the database in a new file called `db.sqlite3`.
 
+=== Django settings
+Make sure that all values in `settings.py` are assigned correctly.
+
+* Create a new secret key and assign it to the `SECRET_KEY` variable in `settings.py`:
++
+----
+python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
+----
+
+* Add `localhost` as well as `testserver` to the `ALLOWED_HOSTS` list.
+
+* If you want to test E-Mail delivery, configure a working SMTP server at the bottom of `settings.py`.
+
 === Running migrations
 Once your database is set up, run these commands:
 ----
@@ -102,18 +115,6 @@ python3 manage.py makemigrations letters
 python3 manage.py migrate
 ----
 They will populate your database with all required tables.
-
-=== Django settings
-Make sure that all values in `settings.py` are assigned correctly.
-
-Create a new secret key and assign it to the `SECRET_KEY` variable in `settings.py`:
-----
-python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
-----
-
-Add `localhost` as well as `testserver` to the `ALLOWED_HOSTS` list.
-
-If you want to test E-Mail delivery, configure a working SMTP server at the bottom of `settings.py`.
 
 === Firing it up
 Now everything should be ready to fire up your Elternbrief instance.
