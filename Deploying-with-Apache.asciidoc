@@ -69,6 +69,38 @@ For example, if your MySQL server is running on the same machine, change this li
 ----
 ====
 
+=== Django settings
+Before you can run Elternbrief, you have to change a few important values in the settings.py file.
+The most important ones will be outlined here.
+For more information, please take a look at Django's https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/[Deployment checklist].
+
+* change the `SECRET_KEY` setting, which is responsible e.g. for cryptographic signing.
+This should always be a unique, large random value.
+You can let Django generate a new key for you by running
++
+----
+python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
+----
+
+* Add the domain you want to use for Elternbrief to the `ALLOWED_HOSTS` list.
+
+* Change the E-Mail settings at the bottom of the file according to your SMTP server's configuration.
+
+* If you plan on serving Elternbrief via https (which you should), uncomment these two settings:
++
+[source,python]
+----
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
+----
+
+* Lastly, make sure that `DEBUG` is set to `False` before you go into production.
+
+[TIP]
+====
+Don't forget to restart your web server after you changed your settings.py file.
+====
+
 === Running migrations
 Once your database is set up, run these commands:
 ----
@@ -78,6 +110,12 @@ python3 manage.py migrate
 ----
 They will populate your database with all required tables.
 
+==== Collecting static files
+Run the following command to collect all static files in one directory to be served by the web server:
+----
+python3 manage.py collectstatic
+----
+
 === Setting up the web server
 This guide will follow https://docs.djangoproject.com/en/2.2/howto/deployment/wsgi/modwsgi/[Django's documentation on how to use Django with Apache and mod_wsgi].
 The essential steps will be outlined here, but if you need more information, please have a look at that.
@@ -85,12 +123,6 @@ The essential steps will be outlined here, but if you need more information, ple
 ==== Installing mod_wsgi
 For now we assume that you have apache2 installed on your machine.
 Please follow https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html[this guide] to install mod_wsgi.
-
-==== Collecting static files
-Run the following command to collect all static files in one directory to be served by the web server:
-----
-python3 manage.py collectstatic
-----
 
 [IMPORTANT]
 ====
@@ -147,36 +179,6 @@ Once you have made all necessary changes, enable your new config and reload your
 a2ensite elternbrief
 systemctl reload apache2
 ----
-
-=== Django settings
-Before you can run Elternbrief, you have to change a few important values in the settings.py file.
-The most important ones will be outlined here.
-For more information, please take a look at Django's https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/[Deployment checklist].
-
-First you have to change the `SECRET_KEY` setting, which is responsible e.g. for cryptographic signing.
-This should always be a unique, large random value.
-You can let Django generate a new key for you by running
-----
-python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
-----
-
-Next, add the domain you want to use for Elternbrief to the `ALLOWED_HOSTS` list.
-
-Change the E-Mail settings at the bottom of the file according to your SMTP server's configuration.
-
-If you plan on serving Elternbrief via https (which you should), uncomment these two settings:
-[source,python]
-----
-CSRF_COOKIE_SECURE = True
-SESSION_COOKIE_SECURE = True
-----
-
-Lastly, make sure that `DEBUG` is set to `False` before you go into production.
-
-[TIP]
-====
-Don't forget to restart your web server after you changed your settings.py file.
-====
 
 === Firing it up
 That's it!
