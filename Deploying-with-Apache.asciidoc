@@ -13,7 +13,7 @@ Running
 ----
 python3 --version
 ----
-should return `Python 3.5` or higher.
+should return `Python 3.6` or higher.
 
 Make sure that you have Apache2 installed and you have a working STMP server for sending out mails to users.
 
