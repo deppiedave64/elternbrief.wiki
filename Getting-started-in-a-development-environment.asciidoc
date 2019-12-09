@@ -12,7 +12,7 @@ Running
 ----
 python3 --version
 ----
-should return `Python 3.5` or higher.
+should return `Python 3.6` or higher.
 
 === Getting the project files
 Start by cloning the Elternbrief repository to your machine:
