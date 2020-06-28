@@ -46,56 +46,16 @@ Once you have activated your newly created venv, run
 ----
 pip3 install -r requirements.txt
 ----
-This will install all necessary python packages including django itself into your venv.
+This will install all necessary python packages including Django itself into your venv.
 
 [IMPORTANT]
 ====
-The `mysqlclient` python package has some prerequisites. Please refer to https://pypi.org/project/mysqlclient/[project page on python's package index] to learn how to install them.
+The `mysqlclient` python package has some prerequisites. Please refer to https://pypi.org/project/mysqlclient/[project page on python's package index] to learn how to install them if you plan on using MySQL as your database backend.
 ====
-
-=== Setting up the database
-Django supports many different database backends. To get an overview, take a look at https://docs.djangoproject.com/en/2.2/topics/install/[How to install Django] as well as the https://docs.djangoproject.com/en/2.2/ref/settings/#databases[Django Settings documentation].
-
-==== MySQL
-Elternbrief is preconfigured to be used with a MySQL database.
-In case you want to use MySQL just add a file called `my.cnf` inside the project folder.
-For example, if your database is called `elternbrief_db` and there is user `elternbrief_user` that has access to the database, your my.cnf could look like this:
-----
-[client]
-database = elternbrief_db
-user = elternbrief_user
-password = <password for elternbrief_user>
-port = 3306
-default-character-set = utf8
-----
-
-[IMPORTANT]
-====
-For some reason, adding the host of the database to the my.cnf file does not seem to work.
-Please make sure to change the `HOST` entry in the `DATABASE` section of `settings.py` file.
-For example, if your MySQL server is running on the same machine, change this line to
-[source,python]
-----
-'HOST': 'localhost',
-----
-====
-
-==== SQLite
-Probably the easiest way to quickly set up a database for testing purposes is using SQLite.
-To do so, change the `DATABASES` section in `settings.py` to look like this:
-[source, python]
-----
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3')
-    }
-}
-----
-This will create the database in a new file called `db.sqlite3`.
 
 === Django settings
-Make sure that all values in `settings.py` are assigned correctly.
+The `settings.py` contains some smart defaults that try to adapt to the way Elternbrief is run with minimal manual configuration.
+However some settings need to be changed:
 
 * Create a new secret key and assign it to the `SECRET_KEY` variable in `settings.py`:
 +
@@ -103,9 +63,27 @@ Make sure that all values in `settings.py` are assigned correctly.
 python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
 ----
 
-* Add `localhost` as well as `testserver` to the `ALLOWED_HOSTS` list.
-
 * If you want to test E-Mail delivery, configure a working SMTP server at the bottom of `settings.py`.
+
+=== Setting up the database
+Django supports many different database backends. To get an overview, take a look at https://docs.djangoproject.com/en/3.0/topics/install/[How to install Django] as well as the https://docs.djangoproject.com/en/3.0/ref/settings/#databases[Django Settings documentation].
+
+Elternbrief is preconfigured to be used with a SQLite database, as it presents the fastest and easiest way to get running for testing purposes.
+If you want use SQLite, there is nothing else you have to do, Django will create a `db.sqlite3` file on the first start.
+
+In case you want to use MySQL instead just add a file called `my.cnf` containing the connection details for your database inside the project folder.
+For example, if your database is called `elternbrief_db` and there is user `elternbrief_user` that has access to the database, your my.cnf could look like this:
+----
+[client]
+database = elternbrief_db
+user = elternbrief_user
+host = localhost
+password = <password for elternbrief_user>
+port = 3306
+default-character-set = utf8
+----
+
+Elternbrief will automatically detect the file and start using MySQL.
 
 === Running migrations
 Once your database is set up, run these commands:
