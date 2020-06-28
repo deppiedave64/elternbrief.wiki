@@ -32,7 +32,7 @@ pip3 install -r requirements.txt
 
 [IMPORTANT]
 ====
-The `mysqlclient` python package has some prerequisites. Please refer to https://pypi.org/project/mysqlclient/[project page on python's package index] to learn how to install them.
+The `mysqlclient` python package has some prerequisites. Please refer to https://pypi.org/project/mysqlclient/[project page on python's package index] to learn how to install them if you plan on using MySQL as your database backend.
 ====
 
 [TIP]
@@ -45,29 +45,21 @@ Django supports many different database backends. To get an overview, take a loo
 
 In a production environment, it is recommended to use a dedicated database server like MySQL or PostgreSQL.
 
-Elternbrief is preconfigured for MySQL.
-If you want to use MySQL, and you have created an empty database as well as a user with sufficient privileges to access that database, simply create a `my.cnf` file with your connection properties inside the project folder.
-It should look something like this:
+However, Elternbrief is preconfigured to be used with a SQLite database, as it presents the fastest and easiest way to get running for testing purposes. If you want use SQLite, there is nothing else you have to do, Django will create a db.sqlite3 file on the first start.
+
+In case you want to use MySQL instead just add a file called my.cnf containing the connection details for your database inside the project folder. For example, if your database is called elternbrief_db and there is user elternbrief_user that has access to the database, your my.cnf could look like this:
 
 ----
 [client]
-database = <name of elternbrief database>
-user = <username of elternbrief database user>
-password = <password for elternbrief database user>
+database = elternbrief_db
+user = elternbrief_user
+host = localhost
+password = <password for elternbrief_user>
 port = 3306
 default-character-set = utf8
 ----
 
-[IMPORTANT]
-====
-For some reason, adding the host of the database to the `my.cnf` file does not seem to work.
-Please make sure to change the `HOST` entry in the `DATABASE` section of `settings.py` file.
-For example, if your MySQL server is running on the same machine, change this line to
-[source,python]
-----
-'HOST': 'localhost',
-----
-====
+Elternbrief will automatically detect the file and start using MySQL.
 
 === Django settings
 Before you can run Elternbrief, you have to change a few important values in the settings.py file.
@@ -82,7 +74,9 @@ You can let Django generate a new key for you by running
 python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
 ----
 
-* Add the domain you want to use for Elternbrief to the `ALLOWED_HOSTS` list.
+* The `ALLOWED_HOSTS` list will determine which domains may be used to send requests to the app.
+`localhost` will be used by default, which should be fine if you are running behind a reverse proxy.
+If you need to change `ALLOWED_HOSTS`, you may also set the `ALLOWED_HOSTS` environment variable and Elternbrief will pick up on that.
 
 * Change the E-Mail settings at the bottom of the file according to your SMTP server's configuration.
 
@@ -95,6 +89,7 @@ SESSION_COOKIE_SECURE = True
 ----
 
 * Lastly, make sure that `DEBUG` is set to `False` before you go into production.
+Again, you may also set the `DEBUG` environment variable to `0` instead.
 
 [TIP]
 ====
@@ -117,7 +112,7 @@ python3 manage.py collectstatic
 ----
 
 === Setting up the web server
-This guide will follow https://docs.djangoproject.com/en/2.2/howto/deployment/wsgi/modwsgi/[Django's documentation on how to use Django with Apache and mod_wsgi].
+This guide will follow https://docs.djangoproject.com/en/3.0/howto/deployment/wsgi/modwsgi/[Django's documentation on how to use Django with Apache and mod_wsgi].
 The essential steps will be outlined here, but if you need more information, please have a look at that.
 
 ==== Installing mod_wsgi
