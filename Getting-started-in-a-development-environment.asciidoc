@@ -14,6 +14,8 @@ python3 --version
 ----
 should return `Python 3.6` or higher.
 
+Also make sure that you have working versions of https://classic.yarnpkg.com/en/docs/install[Yarn] and https://sass-lang.com/install[Sass] installed.
+
 === Getting the project files
 Start by cloning the Elternbrief repository to your machine:
 ----
@@ -52,6 +54,18 @@ This will install all necessary python packages including Django itself into you
 ====
 The `mysqlclient` python package has some prerequisites. Please refer to https://pypi.org/project/mysqlclient/[project page on python's package index] to learn how to install them if you plan on using MySQL as your database backend.
 ====
+
+=== Installing required node modules
+To install all required node modules, run
+----
+yarn install
+----
+
+=== Compiling SCSS
+To compile the included scss file to css, enter the directory `letters/static/letters` and run
+----
+sass custom.scss custom.css
+----
 
 === Django settings
 The `settings.py` contains some smart defaults that try to adapt to the way Elternbrief is run with minimal manual configuration.
