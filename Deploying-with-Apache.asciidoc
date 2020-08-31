@@ -17,25 +17,13 @@ should return `Python 3.6` or higher.
 
 Make sure that you have Apache2 installed and you have a working STMP server for sending out mails to users.
 
-Also make sure you have a working version of the https://classic.yarnpkg.com/en/docs/install[Yarn] package manager installed.
-
 === Getting the project files
-Start by cloning the Elternbrief repository to your web server's web root, e.g. on Ubuntu:
-----
-cd /var/www
-git clone https://github.com/deppiedave64/elternbrief.git
-----
+Download the project files from the https://github.com/deppiedave64/elternbrief/releases[releases page] and extract it to a directory accessible to your web server.
 
 === Installing required python packages
 To install all required python packages, simply run
 ----
 pip3 install -r requirements.txt
-----
-
-=== Installing required node modules
-To install all required node modules, run
-----
-yarn install
 ----
 
 [IMPORTANT]
